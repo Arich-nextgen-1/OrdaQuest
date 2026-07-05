@@ -1,0 +1,311 @@
+.khans-page {
+  padding: var(--space-12) var(--space-12) var(--space-20);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.khans-header {
+  margin-bottom: var(--space-10);
+}
+
+.khans-title {
+  font-size: var(--text-4xl);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.khans-subtitle {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.khans-filters {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.khan-filter-btn {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.khan-filter-btn:hover {
+  background: var(--card);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.khan-filter-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Layout Content ---- */
+.khans-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .khans-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Exhibition Grid ---- */
+.khans-exhibition {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.khan-exhibit-card {
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.khan-exhibit-card:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.12), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.khan-exhibit-card.active {
+  border-color: #d4af37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.25), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.khan-exhibit-image-container {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35); /* elegant gold border under image */
+}
+
+.khan-exhibit-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.khan-exhibit-card:hover .khan-exhibit-portrait {
+  transform: scale(1.03); /* smooth hover zoom maximum 1.03 */
+}
+
+.khan-exhibit-monogram {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  color: var(--accent-dim);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(255,255,255,0.01), rgba(212,175,55,0.05));
+}
+
+.khan-exhibit-overlay {
+  position: absolute;
+  inset: 0;
+  /* subtle museum spotlight + depth shadow at the bottom for readability of years badge */
+  background: 
+    radial-gradient(circle at 50% 30%, transparent 20%, rgba(9, 9, 11, 0.85) 90%),
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.06) 0%, transparent 60%),
+    linear-gradient(to top, rgba(9, 9, 11, 0.8) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.khan-exhibit-years {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  font-size: var(--text-xs);
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  font-weight: 500;
+  z-index: 3;
+}
+
+.khan-exhibit-info {
+  padding: var(--space-4);
+}
+
+.khan-exhibit-name {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.khan-exhibit-title {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Showcase detail panel ---- */
+.khans-showcase {
+  position: sticky;
+  top: var(--space-8);
+}
+
+.khans-showcase-sticky {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.khans-showcase-portrait-wrapper {
+  position: relative;
+  aspect-ratio: 1.5;
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #d4af37; /* Elegant gold frame */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.khans-showcase-portrait-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Museum spotlight spotlight effect on the showcased portrait */
+  background: 
+    radial-gradient(circle at 50% 30%, transparent 15%, rgba(9, 9, 11, 0.85) 90%),
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.khans-showcase-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.khans-showcase-portrait-wrapper:hover .khans-showcase-portrait {
+  transform: scale(1.03); /* smooth zoom on hover */
+}
+
+.khans-showcase-monogram-large {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  color: var(--accent-dim);
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(212,175,55,0.05));
+}
+
+.khans-showcase-portrait-border {
+  position: absolute;
+  inset: var(--space-2);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.khans-showcase-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.khans-showcase-era {
+  font-size: var(--text-xs);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.khans-showcase-name {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.khans-showcase-years-badge {
+  align-self: flex-start;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+.khans-showcase-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.khans-showcase-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.khans-showcase-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-2);
+}
+
+.khans-showcase-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.stat-value {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}

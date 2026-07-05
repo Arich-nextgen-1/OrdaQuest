@@ -1,0 +1,245 @@
+.lesson-detail {
+  padding: var(--space-12) var(--space-12) var(--space-20);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.lesson-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-6);
+}
+
+.lesson-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.lesson-back-link:hover {
+  color: var(--text);
+}
+
+.lesson-meta-top {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.lesson-badge-xp {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.lesson-meta-item {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.lesson-detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-8);
+}
+
+@media (max-width: 968px) {
+  .lesson-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lesson-main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-title-display {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: var(--space-4);
+}
+
+.lesson-description-display {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-10);
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-4);
+}
+
+.lesson-content-body {
+  margin-bottom: var(--space-12);
+}
+
+.lesson-paragraph {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-6);
+  text-align: justify;
+}
+
+.lesson-takeaways-section {
+  padding: var(--space-6);
+}
+
+.section-small-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.takeaways-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.takeaways-list li {
+  position: relative;
+  padding-left: var(--space-6);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.takeaways-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Sidebar contents */
+.lesson-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.panel-facts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.panel-fact-item {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.fact-item-bullet {
+  color: var(--accent);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.fact-item-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.panel-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.panel-timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 36px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--border);
+}
+
+.panel-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.timeline-item-year {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  min-width: 72px;
+  text-align: center;
+  z-index: 1;
+}
+
+.timeline-item-event {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  padding-top: 4px;
+}
+
+.lesson-quiz-cta-panel {
+  padding: var(--space-6);
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.cta-panel-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.cta-panel-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: var(--space-5);
+}
+
+.lesson-quiz-cta-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}

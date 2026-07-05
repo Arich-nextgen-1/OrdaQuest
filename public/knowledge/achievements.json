@@ -1,0 +1,110 @@
+[
+  {
+    "id": "first_step",
+    "name": "Первый шаг",
+    "description": "Пройти первый урок",
+    "icon": "🏕",
+    "condition": "complete_lesson_1",
+    "xpReward": 50,
+    "rarity": "common"
+  },
+  {
+    "id": "nomad",
+    "name": "Молодой кочевник",
+    "description": "Пройти 3 урока",
+    "icon": "🐎",
+    "condition": "complete_3_lessons",
+    "xpReward": 100,
+    "rarity": "common"
+  },
+  {
+    "id": "quiz_master",
+    "name": "Мастер вопросов",
+    "description": "Пройти квиз без ошибок",
+    "icon": "🎯",
+    "condition": "perfect_quiz",
+    "xpReward": 150,
+    "rarity": "rare"
+  },
+  {
+    "id": "historian",
+    "name": "Историк Орды",
+    "description": "Пройти все 5 уроков",
+    "icon": "📖",
+    "condition": "complete_all_lessons",
+    "xpReward": 200,
+    "rarity": "epic"
+  },
+  {
+    "id": "map_explorer",
+    "name": "Исследователь карты",
+    "description": "Открыть все исторические места на карте",
+    "icon": "🗺",
+    "condition": "visit_all_map_locations",
+    "xpReward": 100,
+    "rarity": "rare"
+  },
+  {
+    "id": "ai_friend",
+    "name": "Друг ИИ-историка",
+    "description": "Задать 5 вопросов ИИ-историку",
+    "icon": "🤖",
+    "condition": "ask_ai_5_times",
+    "xpReward": 75,
+    "rarity": "common"
+  },
+  {
+    "id": "streak_3",
+    "name": "Огонь знаний",
+    "description": "Учиться 3 дня подряд",
+    "icon": "🔥",
+    "condition": "streak_3_days",
+    "xpReward": 100,
+    "rarity": "rare"
+  },
+  {
+    "id": "speed_learner",
+    "name": "Быстрый разум",
+    "description": "Пройти урок менее чем за 5 минут",
+    "icon": "⚡",
+    "condition": "fast_lesson",
+    "xpReward": 75,
+    "rarity": "rare"
+  },
+  {
+    "id": "glossary_reader",
+    "name": "Знаток терминов",
+    "description": "Прочитать весь словарь",
+    "icon": "📜",
+    "condition": "read_glossary",
+    "xpReward": 50,
+    "rarity": "common"
+  },
+  {
+    "id": "khans_scholar",
+    "name": "Знаток ханов",
+    "description": "Прочитать все биографии ханов",
+    "icon": "👑",
+    "condition": "read_all_khans",
+    "xpReward": 100,
+    "rarity": "epic"
+  },
+  {
+    "id": "grand_master",
+    "name": "Гроссмейстер",
+    "description": "Достичь 1000 XP",
+    "icon": "🏆",
+    "condition": "reach_1000_xp",
+    "xpReward": 200,
+    "rarity": "legendary"
+  },
+  {
+    "id": "curious_mind",
+    "name": "Любопытный разум",
+    "description": "Прочитать 10 интересных фактов",
+    "icon": "💡",
+    "condition": "read_10_facts",
+    "xpReward": 50,
+    "rarity": "common"
+  }
+]

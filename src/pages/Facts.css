@@ -1,0 +1,246 @@
+.facts-page {
+  padding: var(--space-12) var(--space-12) var(--space-20);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.facts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-10);
+  gap: var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .facts-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.facts-title {
+  font-size: var(--text-4xl);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.facts-subtitle {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+/* ---- Categories ---- */
+.facts-categories {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.facts-category-btn {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.facts-category-btn:hover {
+  background: var(--card);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.facts-category-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Masonry Grid ---- */
+.facts-masonry {
+  column-count: 3;
+  column-gap: var(--space-4);
+}
+
+@media (max-width: 992px) {
+  .facts-masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .facts-masonry {
+    column-count: 1;
+  }
+}
+
+.fact-card {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.fact-card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.fact-card:hover .fact-card-glow {
+  opacity: 1;
+}
+
+/* Sizing variations */
+.fact-card--large {
+  min-height: 260px;
+}
+
+.fact-card--medium {
+  min-height: 200px;
+}
+
+.fact-card--small {
+  min-height: 160px;
+}
+
+.fact-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fact-category {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.fact-id {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-family: monospace;
+}
+
+.fact-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fact-title {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.fact-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.fact-card-footer {
+  margin-top: var(--space-2);
+}
+
+.fact-decoration-line {
+  height: 1px;
+  width: 24px;
+  background: var(--border);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.fact-card:hover .fact-decoration-line {
+  width: 48px;
+  background: var(--accent);
+}
+
+/* ---- Random Fact Modal ---- */
+.fact-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.fact-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: center;
+  text-align: center;
+  background: rgba(15, 15, 18, 0.95);
+  box-shadow: var(--shadow-glow);
+}
+
+.fact-modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  color: var(--text-tertiary);
+  font-size: var(--text-base);
+}
+
+.fact-modal-close:hover {
+  color: var(--text-primary);
+}
+
+.fact-modal-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  background: var(--accent-dim);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.fact-modal-title {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.fact-modal-text {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.fact-modal-btn-close {
+  margin-top: var(--space-2);
+}

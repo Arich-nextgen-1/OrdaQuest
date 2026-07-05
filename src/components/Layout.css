@@ -1,0 +1,87 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  position: relative;
+  min-height: 100vh;
+}
+
+.layout-main--map {
+  overflow: hidden;
+}
+
+.layout-content {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
+
+.layout-content--map {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Floating AI Button ---- */
+.layout-fab-ai {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 var(--accent-dim), 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.25s var(--ease-out);
+  animation: fabPulse 3s ease-in-out infinite;
+}
+
+.layout-fab-ai::before {
+  content: 'ИИ-Историк';
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(-50%) translateX(4px);
+}
+
+.layout-fab-ai:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 0 6px var(--accent-dim), 0 4px 24px rgba(0, 0, 0, 0.5);
+  transform: scale(1.08);
+  animation: none;
+}
+
+.layout-fab-ai:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-dim), 0 4px 20px rgba(0,0,0,0.4); }
+  50%       { box-shadow: 0 0 0 8px transparent, 0 4px 20px rgba(0,0,0,0.4); }
+}
+

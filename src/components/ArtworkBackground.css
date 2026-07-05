@@ -1,0 +1,69 @@
+.artwork-bg {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.artwork-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 30%;
+  opacity: var(--artwork-opacity, 0.18);
+  filter: saturate(0.65) sepia(0.1);
+  transition: opacity 0.6s ease;
+}
+
+.artwork-bg--hero .artwork-bg-image {
+  opacity: var(--artwork-opacity, 0.4);
+  filter: saturate(0.85);
+  object-position: center 20%;
+}
+
+.artwork-bg--subtle .artwork-bg-image {
+  opacity: var(--artwork-opacity, 0.07);
+  filter: saturate(0.2) blur(1px);
+}
+
+/* Gradient overlays for seamless blending */
+.artwork-bg-gradient {
+  position: absolute;
+  pointer-events: none;
+}
+
+.artwork-bg-gradient--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25%;
+  background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
+}
+
+.artwork-bg-gradient--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(9,9,11,0.5) 60%, transparent 100%);
+}
+
+.artwork-bg-gradient--left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 15%;
+  background: linear-gradient(to right, var(--bg) 0%, transparent 100%);
+}
+
+.artwork-bg-gradient--right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12%;
+  background: linear-gradient(to left, var(--bg) 0%, transparent 100%);
+}

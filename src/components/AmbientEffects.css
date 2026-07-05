@@ -1,0 +1,79 @@
+.ambient-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1; /* Render order: above background artwork, below UI cards */
+  overflow: hidden;
+}
+
+/* 4. Cinematic Warm Light (Late afternoon museum sunlight from top-right) */
+.ambient-sunlight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  /* warm golden color #F6D08A to #D4AF37 with very low opacity 5-12% */
+  background: radial-gradient(
+    circle at 90% 10%,
+    rgba(246, 208, 138, 0.09) 0%,
+    rgba(212, 175, 55, 0.04) 45%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Floating Sand Particles */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ambient-particle {
+  position: absolute;
+  /* warm golden-beige color */
+  background-color: #e2c262;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: sandDrift linear infinite;
+  opacity: 0;
+}
+
+/* 6. Performance-optimized CSS drift animations (uses transform and opacity) */
+@keyframes sandDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--particle-opacity, 0.08);
+  }
+  85% {
+    opacity: var(--particle-opacity, 0.08);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 10vw), var(--drift-y, -15vh), 0);
+    opacity: 0;
+  }
+}
+
+/* Media Query-based particle filtering (no JS resize handlers) */
+@media (max-width: 768px) {
+  /* Mobile: 15-20 particles */
+  .particle-laptop,
+  .particle-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  /* Laptop: 30-40 particles */
+  .particle-desktop {
+    display: none !important;
+  }
+}
